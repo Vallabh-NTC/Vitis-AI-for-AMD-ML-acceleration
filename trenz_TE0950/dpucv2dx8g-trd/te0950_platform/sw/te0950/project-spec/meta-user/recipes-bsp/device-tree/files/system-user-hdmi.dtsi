@@ -1,0 +1,97 @@
+&hdmitx_portshdmi_v_hdmi_txss1_0 {
+	port@1 {
+		hdmitx_out: endpoint {
+			remote-endpoint = <&hdmi_connector_out>;
+		};
+	};
+};
+
+&amba_pl {
+
+hdmi_connector {
+	compatible = "hdmi-connector";
+	label = "hdmi";
+
+	type = "a";
+
+	port {
+		hdmi_connector_out: endpoint {
+			remote-endpoint = <&hdmitx_out>;
+		};
+	};
+};
+
+hdmi_controller@a40a1000 {
+	clock-names = "vid_phy_axi4lite_aclk", "tmds_clock";  //tmds_clock is not optional, druclk is optional
+	clocks =  <&versal_clk 65>, <&versal_clk 65>;
+	compatible = "xlnx,v-hdmi-phy1-1.0";
+
+	//xlnx,hdmi-connector = <&hdmi_connector_out>; optional
+
+	interrupt-parent = <&gic>;
+	interrupts = <0 99 4>; //fake interrupt
+
+	reg = <0x0 0xa40a1000 0x0 0x1000>; //fake gpio controller
+
+	xlnx,transceiver-type = <5>; //to be defined, is checked!
+
+	xlnx,tx-no-of-channels = <4>;
+	xlnx,rx-no-of-channels = <4>; //cannot be zero...
+
+	xlnx,tx-protocol = <2>; //HDMI21
+	xlnx,rx-protocol = <3>; //none
+
+	xlnx,tx-refclk-sel = <1>; //number of refcloks, only 1 is valid also
+	xlnx,rx-refclk-sel = <0>;
+
+	xlnx,tx-frl-refclk-sel = <0>;
+	xlnx,rx-frl-refclk-sel = <0>;
+
+
+	xlnx,tx-pll-selection = <0>;
+	xlnx,rx-pll-selection = <0>;
+
+	xlnx,nidru = <0>; //not present
+	xlnx,nidru-refclk-sel = <6>; //required anyway
+
+	xlnx,transceiver-width = <4>;
+	xlnx,gt-direction = <1>;
+	xlnx,input-pixels-per-clock = <4>;
+	xlnx,use-gt-ch4-hdmi = <1>;
+	xlnx,rx-max-gt-line-rate = <3>;
+	xlnx,tx-max-gt-line-rate = <3>; //3 is minimum
+	#phy-cells = <0>;
+
+
+	txphy_lane0: vphy_lane@0 {
+		#phy-cells = <4>;
+	};
+	txphy_lane1: vphy_lane@1 {
+		#phy-cells = <4>;
+	};
+	txphy_lane2: vphy_lane@2 {
+		#phy-cells = <4>;
+	};
+	txphy_lane3: vphy_lane@3 {
+		#phy-cells = <4>;
+	};
+};
+};
+
+&hdmi_v_hdmi_txss1_0 {
+	xlnx,max-frl-rate = <0>;
+	phy-names = "hdmi-phy0", "hdmi-phy1", "hdmi-phy2", "hdmi-phy3";
+        phys = <&txphy_lane0 0 1 1 1>, <&txphy_lane1 0 1 1 1>,
+               <&txphy_lane2 0 1 1 1>, <&txphy_lane3 0 1 1 1>;
+
+
+	//original replaced audio with link_clk
+        clock-names = "frl_clk", "s_axi_cpu_aclk", "link_clk", "s_axis_video_aclk", "video_clk";
+        clocks = <&misc_clk_1>, <&versal_clk 65>, <&versal_clk 65>, <&versal_clk 65>, <&versal_clk 65>;
+
+	clock-gpios = <&hdmi_axi_gpio_0 0 GPIO_ACTIVE_HIGH>; //gpio to enable lnk_rdy and vid_rdy to receive irq
+};
+
+&xx_mix_masterhdmi_v_mix_0 {
+	xlnx,vformat = "BG24";
+};

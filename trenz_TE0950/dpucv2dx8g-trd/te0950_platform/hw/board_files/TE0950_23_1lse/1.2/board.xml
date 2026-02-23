@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- ##################################################################### -->
+<!-- ##TE File Version:1.2-->
+<!-- ##Vivado Version:2023.2-->
+<!-- ##TE Last Modification:2024.01.16-->
+<!-- ##################################################################### -->
+<!-- ##general board part description-->
+<!-- ##Info: board part name: board_vendor:board_name:part0:file_version  , use all lower case-->
+<board schema_version="2.2" vendor="trenz.biz" name="te0950_23_1lse"
+  display_name="TE0950-*-(8 GB DDR). *SPRT PCB: REV03" url="trenz.org/te0950-info"
+  preset_file="preset.xml" supports_ced="true">
+  <images>
+    <image name="te0950_board.png" display_name="TE0950 BOARD" sub_type="board">
+      <description>TE0950 Board File Image</description>
+    </image>
+  </images>
+  <!-- ##################################################################### -->
+  <!-- ##Board PCB Revision -->
+  <!-- ##Currently revision with highest id is only displayed in Vivado. Write supported revisions
+  to description too!-->
+  <compatible_board_revisions>
+    <!--insert
+    supported revisions-->
+    <revision id="0">0.2</revision>
+  </compatible_board_revisions>
+  <!-- ##################################################################### -->
+  <!-- ##Board File Revision -->
+  <!-- ##Description, see https://wiki.trenz-electronic.de/display/PD/TE+Board+Part+Files -->
+  <file_version>1.2</file_version>
+  <!-- ##################################################################### -->
+  <!-- ##Board descriptions -->
+  <description>Versal TE0950-03-EGBE22A(8 GB DDR) Board with 4x 2GiByte DDR4, speed grade -1LSE and extended temperature range. *Supported PCB Revisions: REV03.</description>
+  <!-- ##################################################################### -->
+  <!-- ##Board components. Special component part0=fpga -->
+  <!-- ##set display_name and correct part_name for fpga-->
+  <!-- ##add part interfaces and corresponding component here -->
+  <components>
+
+    <component name="part0" display_name="TE0950" type="fpga"
+      part_name="xcve2302-sfva784-1LP-e-S" pin_map_file="part0_pins.xml" vendor="xilinx.com"
+      spec_url="www.xilinx.com">
+      <description>FPGA part on the board</description>
+      <interfaces>
+        <interface mode="slave" name="csi_cam1" type="xilinx.com:interface:mipi_phy_rtl:1.0"
+          of_component="rxcsi_cam1" preset_proc="rxcsi_preset_cam_1">
+          <preferred_ips>
+            <preferred_ip vendor="xilinx.com" library="ip" name="mipi_csi2_rx_subsystem" order="0" />
+            <preferred_ip vendor="xilinx.com" library="ip" name="mipi_dphy" order="1" />
+          </preferred_ips>
+          <port_maps>
+            <port_map logical_port="CLK_P" physical_port="clk_rxpx2_cam1" dir="in">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="csi_c_p" />
+              </pin_maps>
+            </port_map>
+            <port_map logical_port="CLK_N" physical_port="clk_rxnx2_cam1" dir="in">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="csi_c_n" />
+              </pin_maps>
+            </port_map>
+            <port_map logical_port="DATA_P" physical_port="data_rxpx2_cam1" dir="in" left="1"
+              right="0">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="csi_d0_p" />
+                <pin_map port_index="1" component_pin="csi_d1_p" />
+              </pin_maps>
+            </port_map>
+            <port_map logical_port="DATA_N" physical_port="data_rxnx2_cam1" dir="in" left="1"
+              right="0">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="csi_d0_n" />
+                <pin_map port_index="1" component_pin="csi_d1_n" />
+              </pin_maps>
+            </port_map>
+          </port_maps>
+        </interface>
+
+        <interface mode="master" name="cam1_iic" type="xilinx.com:interface:iic_rtl:1.0"
+          of_component="cam1_iic">
+          <preferred_ips>
+            <preferred_ip vendor="xilinx.com" library="ip" name="axi_iic" order="0" />
+          </preferred_ips>
+          <port_maps>
+            <port_map logical_port="SDA_I" physical_port="iic0_main_sda_i_cam1" dir="inout">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="csi_sda" />
+              </pin_maps>
+            </port_map>
+            <port_map logical_port="SDA_O" physical_port="iic0_main_sda_o_cam1" dir="inout">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="csi_sda" />
+              </pin_maps>
+            </port_map>
+            <port_map logical_port="SDA_T" physical_port="iic0_main_sda_t_cam1" dir="inout">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="csi_sda" />
+              </pin_maps>
+            </port_map>
+            <port_map logical_port="SCL_I" physical_port="iic0_main_scl_i_cam1" dir="inout">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="csi_scl" />
+              </pin_maps>
+            </port_map>
+            <port_map logical_port="SCL_O" physical_port="iic0_main_scl_o_cam1" dir="inout">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="csi_scl" />
+              </pin_maps>
+            </port_map>
+            <port_map logical_port="SCL_T" physical_port="iic0_main_scl_t_cam1" dir="inout">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="csi_scl" />
+              </pin_maps>
+            </port_map>
+          </port_maps>
+        </interface>
+
+
+        <interface mode="master" name="ddr4_bank0" type="xilinx.com:interface:ddr4_rtl:1.0"
+          of_component="ddr4_bank0" preset_proc="ddr4_ch0_preset">
+          <description>DDR4 SDRAM bank 0 interface</description>
+          <parameters>
+            <parameter name="TYPE" value="CH0_DDR4" />
+            <parameter name="presets_special_handling" />
+          </parameters>
+
+          <preferred_ips>
+            <preferred_ip vendor="xilinx.com" library="ip" name="axi_noc" order="0" />
+          </preferred_ips>
+
+          <port_maps>
+            <port_map logical_port="ACT_N" physical_port="ch0_ddr4_act_n" dir="out">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_act_n" />
+              </pin_maps>
+            </port_map>
+
+
+            <port_map logical_port="ADR" physical_port="ch0_ddr4_adr" dir="out" left="16" right="0">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_adr0" />
+                <pin_map port_index="1" component_pin="ch0_ddr4_adr1" />
+                <pin_map port_index="2" component_pin="ch0_ddr4_adr2" />
+                <pin_map port_index="3" component_pin="ch0_ddr4_adr3" />
+                <pin_map port_index="4" component_pin="ch0_ddr4_adr4" />
+                <pin_map port_index="5" component_pin="ch0_ddr4_adr5" />
+                <pin_map port_index="6" component_pin="ch0_ddr4_adr6" />
+                <pin_map port_index="7" component_pin="ch0_ddr4_adr7" />
+                <pin_map port_index="8" component_pin="ch0_ddr4_adr8" />
+                <pin_map port_index="9" component_pin="ch0_ddr4_adr9" />
+                <pin_map port_index="10" component_pin="ch0_ddr4_adr10" />
+                <pin_map port_index="11" component_pin="ch0_ddr4_adr11" />
+                <pin_map port_index="12" component_pin="ch0_ddr4_adr12" />
+                <pin_map port_index="13" component_pin="ch0_ddr4_adr13" />
+                <pin_map port_index="14" component_pin="ch0_ddr4_adr14" />
+                <pin_map port_index="15" component_pin="ch0_ddr4_adr15" />
+                <pin_map port_index="16" component_pin="ch0_ddr4_adr16" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="BA" physical_port="ch0_ddr4_ba" dir="out" left="1" right="0">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_ba0" />
+                <pin_map port_index="1" component_pin="ch0_ddr4_ba1" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="BG" physical_port="ch0_ddr4_bg" dir="out" left="1" right="0">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_bg0" />
+                <pin_map port_index="1" component_pin="ch0_ddr4_bg1" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="CK_T" physical_port="ch0_ddr4_ck_t" dir="out">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_ck_t0" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="CK_C" physical_port="ch0_ddr4_ck_c" dir="out">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_ck_c0" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="CKE" physical_port="ch0_ddr4_cke" dir="out">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_cke0" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="CS_N" physical_port="ch0_ddr4_cs_n" dir="out">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_cs0_n" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="DQ" physical_port="ch0_ddr4_dq" dir="inout" left="63" right="0">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_dq0" />
+                <pin_map port_index="1" component_pin="ch0_ddr4_dq1" />
+                <pin_map port_index="2" component_pin="ch0_ddr4_dq2" />
+                <pin_map port_index="3" component_pin="ch0_ddr4_dq3" />
+                <pin_map port_index="4" component_pin="ch0_ddr4_dq4" />
+                <pin_map port_index="5" component_pin="ch0_ddr4_dq5" />
+                <pin_map port_index="6" component_pin="ch0_ddr4_dq6" />
+                <pin_map port_index="7" component_pin="ch0_ddr4_dq7" />
+                <pin_map port_index="8" component_pin="ch0_ddr4_dq8" />
+                <pin_map port_index="9" component_pin="ch0_ddr4_dq9" />
+                <pin_map port_index="10" component_pin="ch0_ddr4_dq10" />
+                <pin_map port_index="11" component_pin="ch0_ddr4_dq11" />
+                <pin_map port_index="12" component_pin="ch0_ddr4_dq12" />
+                <pin_map port_index="13" component_pin="ch0_ddr4_dq13" />
+                <pin_map port_index="14" component_pin="ch0_ddr4_dq14" />
+                <pin_map port_index="15" component_pin="ch0_ddr4_dq15" />
+                <pin_map port_index="16" component_pin="ch0_ddr4_dq16" />
+                <pin_map port_index="17" component_pin="ch0_ddr4_dq17" />
+                <pin_map port_index="18" component_pin="ch0_ddr4_dq18" />
+                <pin_map port_index="19" component_pin="ch0_ddr4_dq19" />
+                <pin_map port_index="20" component_pin="ch0_ddr4_dq20" />
+                <pin_map port_index="21" component_pin="ch0_ddr4_dq21" />
+                <pin_map port_index="22" component_pin="ch0_ddr4_dq22" />
+                <pin_map port_index="23" component_pin="ch0_ddr4_dq23" />
+                <pin_map port_index="24" component_pin="ch0_ddr4_dq24" />
+                <pin_map port_index="25" component_pin="ch0_ddr4_dq25" />
+                <pin_map port_index="26" component_pin="ch0_ddr4_dq26" />
+                <pin_map port_index="27" component_pin="ch0_ddr4_dq27" />
+                <pin_map port_index="28" component_pin="ch0_ddr4_dq28" />
+                <pin_map port_index="29" component_pin="ch0_ddr4_dq29" />
+                <pin_map port_index="30" component_pin="ch0_ddr4_dq30" />
+                <pin_map port_index="31" component_pin="ch0_ddr4_dq31" />
+                <pin_map port_index="32" component_pin="ch0_ddr4_dq32" />
+                <pin_map port_index="33" component_pin="ch0_ddr4_dq33" />
+                <pin_map port_index="34" component_pin="ch0_ddr4_dq34" />
+                <pin_map port_index="35" component_pin="ch0_ddr4_dq35" />
+                <pin_map port_index="36" component_pin="ch0_ddr4_dq36" />
+                <pin_map port_index="37" component_pin="ch0_ddr4_dq37" />
+                <pin_map port_index="38" component_pin="ch0_ddr4_dq38" />
+                <pin_map port_index="39" component_pin="ch0_ddr4_dq39" />
+                <pin_map port_index="40" component_pin="ch0_ddr4_dq40" />
+                <pin_map port_index="41" component_pin="ch0_ddr4_dq41" />
+                <pin_map port_index="42" component_pin="ch0_ddr4_dq42" />
+                <pin_map port_index="43" component_pin="ch0_ddr4_dq43" />
+                <pin_map port_index="44" component_pin="ch0_ddr4_dq44" />
+                <pin_map port_index="45" component_pin="ch0_ddr4_dq45" />
+                <pin_map port_index="46" component_pin="ch0_ddr4_dq46" />
+                <pin_map port_index="47" component_pin="ch0_ddr4_dq47" />
+                <pin_map port_index="48" component_pin="ch0_ddr4_dq48" />
+                <pin_map port_index="49" component_pin="ch0_ddr4_dq49" />
+                <pin_map port_index="50" component_pin="ch0_ddr4_dq50" />
+                <pin_map port_index="51" component_pin="ch0_ddr4_dq51" />
+                <pin_map port_index="52" component_pin="ch0_ddr4_dq52" />
+                <pin_map port_index="53" component_pin="ch0_ddr4_dq53" />
+                <pin_map port_index="54" component_pin="ch0_ddr4_dq54" />
+                <pin_map port_index="55" component_pin="ch0_ddr4_dq55" />
+                <pin_map port_index="56" component_pin="ch0_ddr4_dq56" />
+                <pin_map port_index="57" component_pin="ch0_ddr4_dq57" />
+                <pin_map port_index="58" component_pin="ch0_ddr4_dq58" />
+                <pin_map port_index="59" component_pin="ch0_ddr4_dq59" />
+                <pin_map port_index="60" component_pin="ch0_ddr4_dq60" />
+                <pin_map port_index="61" component_pin="ch0_ddr4_dq61" />
+                <pin_map port_index="62" component_pin="ch0_ddr4_dq62" />
+                <pin_map port_index="63" component_pin="ch0_ddr4_dq63" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="DQS_T" physical_port="ch0_ddr4_dqs_t" dir="out" left="7"
+              right="0">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_dqs_t0" />
+                <pin_map port_index="1" component_pin="ch0_ddr4_dqs_t1" />
+                <pin_map port_index="2" component_pin="ch0_ddr4_dqs_t2" />
+                <pin_map port_index="3" component_pin="ch0_ddr4_dqs_t3" />
+                <pin_map port_index="4" component_pin="ch0_ddr4_dqs_t4" />
+                <pin_map port_index="5" component_pin="ch0_ddr4_dqs_t5" />
+                <pin_map port_index="6" component_pin="ch0_ddr4_dqs_t6" />
+                <pin_map port_index="7" component_pin="ch0_ddr4_dqs_t7" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="DQS_C" physical_port="ch0_ddr4_dqs_c" dir="inout" left="7"
+              right="0">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_dqs_c0" />
+                <pin_map port_index="1" component_pin="ch0_ddr4_dqs_c1" />
+                <pin_map port_index="2" component_pin="ch0_ddr4_dqs_c2" />
+                <pin_map port_index="3" component_pin="ch0_ddr4_dqs_c3" />
+                <pin_map port_index="4" component_pin="ch0_ddr4_dqs_c4" />
+                <pin_map port_index="5" component_pin="ch0_ddr4_dqs_c5" />
+                <pin_map port_index="6" component_pin="ch0_ddr4_dqs_c6" />
+                <pin_map port_index="7" component_pin="ch0_ddr4_dqs_c7" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="DM_N" physical_port="ch0_ddr4_dm_n" dir="inout" left="7"
+              right="0">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_dm_n0" />
+                <pin_map port_index="1" component_pin="ch0_ddr4_dm_n1" />
+                <pin_map port_index="2" component_pin="ch0_ddr4_dm_n2" />
+                <pin_map port_index="3" component_pin="ch0_ddr4_dm_n3" />
+                <pin_map port_index="4" component_pin="ch0_ddr4_dm_n4" />
+                <pin_map port_index="5" component_pin="ch0_ddr4_dm_n5" />
+                <pin_map port_index="6" component_pin="ch0_ddr4_dm_n6" />
+                <pin_map port_index="7" component_pin="ch0_ddr4_dm_n7" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="ODT" physical_port="ch0_ddr4_odt" dir="out">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_odt0" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="RESET_N" physical_port="ch0_ddr4_reset" dir="out">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_reset" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="PAR" physical_port="ch0_ddr4_parity" dir="out">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_parity" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="ALERT_N" physical_port="ch0_ddr4_alert" dir="in">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="ch0_ddr4_alert" />
+              </pin_maps>
+            </port_map>
+          </port_maps>
+        </interface>
+
+        <interface mode="slave" name="ddr4_bank0_sys_clk"
+          type="xilinx.com:interface:diff_clock_rtl:1.0" of_component="ddr4_bank0_sys_clk"
+          preset_proc="sysclk0_preset">
+          <parameters>
+            <parameter name="frequency" value="200000000" />
+          </parameters>
+
+          <preferred_ips>
+            <preferred_ip vendor="xilinx.com" library="ip" name="axi_noc" order="0" />
+            <preferred_ip vendor="xilinx.com" library="ip" name="clk_wizard" order="1" />
+            <preferred_ip vendor="xilinx.com" library="ip" name="util_ds_buf" order="2" />
+          </preferred_ips>
+
+          <port_maps>
+            <port_map logical_port="CLK_P" physical_port="sys_clk_ddr4_p" dir="in">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="sys_clk_ddr4_p" />
+              </pin_maps>
+            </port_map>
+
+            <port_map logical_port="CLK_N" physical_port="sys_clk_ddr4_n" dir="in">
+              <pin_maps>
+                <pin_map port_index="0" component_pin="sys_clk_ddr4_n" />
+              </pin_maps>
+            </port_map>
+          </port_maps>
+        </interface>
+
+        <interface mode="master" name="ps_pmc_fixed_io" type="xilinx.com:interface:fixed_io_rtl:1.0"
+          of_component="ps_pmc_fixed_io" preset_proc="ps_pmc_fixed_io_preset">
+          <parameters>
+            <parameter name="presets_special_handling" />
+          </parameters>
+          <preferred_ips>
+            <preferred_ip vendor="xilinx.com" library="ip" name="versal_cips" order="0" />
+          </preferred_ips>
+          <port_maps>
+            <port_map logical_port="dummy" physical_port="dummy" dir="out" />
+          </port_maps>
+        </interface>
+      </interfaces>
+    </component>
+
+    <component name="ddr4_bank0" display_name="DDR4 SDRAM bank 0" type="chip" sub_type="ddr"
+      major_group="External Memory" part_name="DDR4-3200AA(22-22-22)" vendor="Micron"
+      spec_url="https://www.micron.com/">
+      <description>DDR4 SDRAM bank 0 (8 GB) @ DDR4-3200AA, 64 bits wide.</description>
+
+      <parameters>
+        <parameter name="ddr_type" value="ddr4" />
+        <parameter name="size" value="8GB" />
+      </parameters>
+
+      <component_modes>
+        <component_mode name="ddr4_bank0" display_name="ddr4_bank0">
+          <interfaces>
+            <interface name="ddr4_bank0" />
+            <interface name="ddr4_bank0_sys_clk" optional="true" />
+          </interfaces>
+        </component_mode>
+      </component_modes>
+    </component>
+
+    <component name="ddr4_bank0_sys_clk" display_name="DDR4 SDRAM bank 0 system clock" type="chip"
+      sub_type="system_clock" major_group="Clock Sources" part_name="SiT9120" vendor="SiTime Labs"
+      spec_url="www.sitime.com">
+      <description>200 MHz oscillator used as DDR4 SDRAM bank 0 controller system clock.</description>
+      <parameters>
+        <parameter name="frequency" value="200000000" />
+      </parameters>
+    </component>
+
+    <component name="rxcsi_cam1" display_name="Camera 1" type="chip" sub_type="chip"
+      major_group="Miscellaneous">
+      <description>MIPI CSI-2 Rx Subsystem to connect to Cam1 on J11</description>
+      <component_modes>
+        <component_mode name="CAM_1_EV_CSI2Rx_l2" display_name="Lanes 2">
+          <interfaces>
+            <interface name="csi_cam1" />
+          </interfaces>
+          <preferred_ips>
+            <preferred_ip vendor="xilinx.com" library="ip" name="mipi_csi2_rx_subsystem" order="0" />
+            <preferred_ip vendor="xilinx.com" library="ip" name="mipi_dphy" order="1" />
+          </preferred_ips>
+        </component_mode>
+      </component_modes>
+    </component>
+
+    <component name="cam1_iic" display_name="Cam1 I2C Control" type="chip" sub_type="mux"
+      major_group="Miscellaneous">
+      <description>Cam1 I2C Control</description>
+    </component>
+
+
+    <component name="ps_pmc_fixed_io" display_name="PS-PMC Fixed IO" type="chip" sub_type="fixed_io"
+      major_group="MIO interface" part_name="Versal CIPS" vendor="Xilinx">
+      <description>Versal CIPS component</description>
+      <component_modes>
+        <component_mode name="ps_pmc_fixed_io" display_name="ps_pmc_fixed_io">
+          <interfaces>
+            <interface name="ps_pmc_fixed_io" />
+          </interfaces>
+        </component_mode>
+      </component_modes>
+    </component>
+    <!--insert
+    interface components here, see ug895 or other board part files-->
+  </components>
+  <!-- ##################################################################### -->
+  <!-- ##Board jtag chains for partx  -->
+  <jtag_chains>
+    <jtag_chain name="chain1">
+      <position name="0" component="part0" />
+    </jtag_chain>
+  </jtag_chains>
+  <!-- ##################################################################### -->
+  <!-- ##connections between interfaces definition and part0_pins.xml  -->
+  <connections>
+    <connection name="part0_ddr4_bank0" component1="part0" component2="ddr4_bank0">
+      <connection_map name="part0_ddr4" typical_delay="5" c1_st_index="1" c1_end_index="118"
+        c2_st_index="0" c2_end_index="117" />
+    </connection>
+
+    <connection name="part0_ddr4_bank0_sys_clk" component1="part0" component2="ddr4_bank0_sys_clk">
+      <connection_map name="part0_ddr4_bank0_sys_clk_0" typical_delay="5" c1_st_index="119"
+        c1_end_index="120" c2_st_index="0" c2_end_index="1" />
+    </connection>
+
+    <connection name="szg_port_std_rxcsi_cam1" component1="szg_port_std" component2="rxcsi_cam1">
+      <connection_map name="cam1_clk_p" c1_st_index="123" c1_end_index="123" c2_st_index="0"
+        c2_end_index="0" />
+      <connection_map name="cam1_clk_n" c1_st_index="124" c1_end_index="124" c2_st_index="1"
+        c2_end_index="1" />
+      <connection_map name="cam1_lane0_p" c1_st_index="125" c1_end_index="125" c2_st_index="2"
+        c2_end_index="2" />
+      <connection_map name="cam1_lane1_p" c1_st_index="126" c1_end_index="126" c2_st_index="3"
+        c2_end_index="3" />
+      <connection_map name="cam1_lane0_n" c1_st_index="127" c1_end_index="127" c2_st_index="4"
+        c2_end_index="4" />
+      <connection_map name="cam1_lane1_n" c1_st_index="128" c1_end_index="128" c2_st_index="5"
+        c2_end_index="5" />
+    </connection>
+
+  </connections>
+  <!-- ##################################################################### -->
+  <!-- ##Additional IO interface rules-->
+  <!-- <ip_associated_rules> -->
+  <!-- <ip_associated_rule name="default"> -->
+  <!-- </ip_associated_rule> -->
+  <!-- </ip_associated_rules> -->
+  <!-- ##################################################################### -->
+</board>

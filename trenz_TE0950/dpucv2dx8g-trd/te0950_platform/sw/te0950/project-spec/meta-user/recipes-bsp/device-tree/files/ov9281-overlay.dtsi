@@ -1,0 +1,56 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+
+/include/ "mipi_csi2.dtsi"
+
+&amba {
+	camera_clk: sensor_clk {
+		#clock-cells = <0x0>;
+		compatible = "fixed-clock";
+		clock-frequency = <24000000>;
+	};
+
+	cam_dummy_reg: cam_dummy_reg {
+		regulator-name = "cam-dummy-reg";
+		compatible = "regulator-fixed";
+		status = "okay";
+	};
+
+	cam_reg1: cam_reg1 {
+		regulator-name = "cam-reg-1";
+		compatible = "regulator-gpio";
+		status = "okay";
+		gpios = <&mipi_csi2_axi_gpio_2 0 GPIO_ACTIVE_HIGH>;
+		states = <280000000 4>;
+	};
+};
+
+&mipi_csi2_axi_iic_0 {
+	
+	cam_node: ov9281@60 {
+		compatible = "ovti,ov9282";
+		reg = <0x60>;
+	
+		clocks = <&camera_clk>;
+		clock-names = "xvclk";
+	
+		avdd-supply = <&cam_reg1>;
+		dovdd-supply = <&cam_dummy_reg>;
+		dvdd-supply = <&cam_dummy_reg>;
+	
+		rotation = <0>;
+		orientation = <2>;
+	
+		port {
+			camera_out: endpoint {
+				clock-lanes = <0>;
+				data-lanes = <1 2>;
+				clock-noncontinuous;
+				link-frequencies = /bits/ 64 <400000000>;
+				remote-endpoint = <&mipi_csi_inmipi_csi2_mipi_csi2_rx_subsystem_0>;
+			};
+		};
+	};
+};

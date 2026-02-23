@@ -1,0 +1,298 @@
+From 92fc11b8165e2df444136e348478ad70dae2e175 Mon Sep 17 00:00:00 2001
+From: OpenEmbedded <oe.patch@oe>
+Date: Thu, 14 Mar 2024 12:50:52 +0000
+Subject: [PATCH] custom patches
+
+---
+ drivers/gpu/drm/xlnx/xlnx_hdmi.c | 202 +++++++++++++++++--------------
+ 1 file changed, 109 insertions(+), 93 deletions(-)
+
+diff --git a/drivers/gpu/drm/xlnx/xlnx_hdmi.c b/drivers/gpu/drm/xlnx/xlnx_hdmi.c
+index fc4b7bfeed60..421b39ba4440 100644
+--- a/drivers/gpu/drm/xlnx/xlnx_hdmi.c
++++ b/drivers/gpu/drm/xlnx/xlnx_hdmi.c
+@@ -7,6 +7,8 @@
+  * Author: Venkateshwar Rao G <vgannava.xilinx.com>
+  */
+ 
++#define DEBUG
++
+ #include <linux/bitfield.h>
+ #include <linux/clk.h>
+ #include <linux/component.h>
+@@ -22,6 +24,8 @@
+ #include <linux/sysfs.h>
+ #include <linux/workqueue.h>
+ 
++#include <linux/gpio/consumer.h>
++
+ #include <uapi/linux/media-bus-format.h>
+ 
+ #include <drm/drm_atomic_helper.h>
+@@ -552,6 +556,7 @@ struct xlnx_hdmi {
+ 	enum color_depths xvidc_colordepth;
+ 	struct xlnx_hdmi_config config;
+ 	struct xlnx_hdmi_stream stream;
++	struct gpio_desc *gpiod_clock;
+ 	u32 intr_status;
+ 	u32 frl_status;
+ 	u32 wait_for_streamup:1;
+@@ -2206,49 +2211,49 @@ static void xlnx_hdmi_piointr_handler(struct xlnx_hdmi *hdmi)
+ 			hdmi->connector.status = connector_status_connected;
+ 			xlnx_hdmi_ddc_disable(hdmi);
+ 
+-			phy_cfg.hdmi.ibufds = 1;
+-			phy_cfg.hdmi.ibufds_en = true;
+-			for (i = 0; i < HDMI_MAX_LANES; i++) {
+-				ret = phy_configure(hdmi->phy[i], &phy_cfg);
+-				if (ret) {
+-					dev_err(hdmi->dev, "phy_cfg: Ibufds err\n");
+-					return;
+-				}
+-			}
++			//phy_cfg.hdmi.ibufds = 1;
++			//phy_cfg.hdmi.ibufds_en = true;
++			//for (i = 0; i < HDMI_MAX_LANES; i++) {
++			//	ret = phy_configure(hdmi->phy[i], &phy_cfg);
++			//	if (ret) {
++			//		dev_err(hdmi->dev, "phy_cfg: Ibufds err\n");
++			//		return;
++			//	}
++			//}
+ 
+ 			hdmi->tmds_clk = HDMI_TX_DEF_TMDS_CLK;
+ 			xlnx_hdmi_stream_start(hdmi);
+-			phy_cfg.hdmi.tx_params = 1;
+-			phy_cfg.hdmi.ppc = hdmi->config.ppc;
+-			phy_cfg.hdmi.bpc = hdmi->config.bpc;
+-			phy_cfg.hdmi.fmt = HDMI_TX_CSF_RGB;
+-			phy_cfg.hdmi.tx_tmdsclk = hdmi->tmds_clk;
+-			for (i = 0; i < HDMI_MAX_LANES; i++) {
+-				ret = phy_configure(hdmi->phy[i], &phy_cfg);
+-				if (ret) {
+-					dev_err(hdmi->dev, "phy_cfg: txparams error %d\n", ret);
+-					return;
+-				}
+-			}
+-
+-			phy_cfg.hdmi.clkout1_obuftds = 1;
+-			phy_cfg.hdmi.clkout1_obuftds_en = false;
+-			for (i = 0; i < HDMI_MAX_LANES; i++) {
+-				ret = phy_configure(hdmi->phy[i], &phy_cfg);
+-				if (ret) {
+-					dev_err(hdmi->dev, "phy_cfg: obuftds_en err\n");
+-					return;
+-				}
+-			}
+-
+-			phy_cfg.hdmi.config_hdmi20 = 1;
+-			for (i = 0; i < HDMI_MAX_LANES; i++) {
+-				ret = phy_configure(hdmi->phy[i], &phy_cfg);
+-				if (ret) {
+-					dev_err(hdmi->dev, "phy_cfg: hdmi20 err\n");
+-					return;
+-				}
+-			}
++			//phy_cfg.hdmi.tx_params = 1;
++			//phy_cfg.hdmi.ppc = hdmi->config.ppc;
++			//phy_cfg.hdmi.bpc = hdmi->config.bpc;
++			//phy_cfg.hdmi.fmt = HDMI_TX_CSF_RGB;
++			//phy_cfg.hdmi.tx_tmdsclk = hdmi->tmds_clk;
++			//for (i = 0; i < HDMI_MAX_LANES; i++) {
++			//	ret = phy_configure(hdmi->phy[i], &phy_cfg);
++			//	if (ret) {
++			//		dev_err(hdmi->dev, "phy_cfg: txparams error %d\n", ret);
++			//		return;
++			//	}
++			//}
++
++			//phy_cfg.hdmi.clkout1_obuftds = 1;
++			//phy_cfg.hdmi.clkout1_obuftds_en = false;
++			//for (i = 0; i < HDMI_MAX_LANES; i++) {
++			//	ret = phy_configure(hdmi->phy[i], &phy_cfg);
++			//	if (ret) {
++			//		dev_err(hdmi->dev, "phy_cfg: obuftds_en err\n");
++			//		return;
++			//	}
++			//}
++
++			//phy_cfg.hdmi.config_hdmi20 = 1;
++			//for (i = 0; i < HDMI_MAX_LANES; i++) {
++			//	ret = phy_configure(hdmi->phy[i], &phy_cfg);
++			//	if (ret) {
++			//		dev_err(hdmi->dev, "phy_cfg: hdmi20 err\n");
++			//		return;
++			//	}
++			//}
+ 		} else {
+ 			struct xlnx_hdcptx *xhdcp = &hdmi->txhdcp;
+ 
+@@ -2262,15 +2267,15 @@ static void xlnx_hdmi_piointr_handler(struct xlnx_hdmi *hdmi)
+ 					return;
+ 				}
+ 			}
+-			phy_cfg.hdmi.clkout1_obuftds = 1;
+-			phy_cfg.hdmi.clkout1_obuftds_en = false;
+-			for (i = 0; i < HDMI_MAX_LANES; i++) {
+-				ret = phy_configure(hdmi->phy[i], &phy_cfg);
+-				if (ret) {
+-					dev_err(hdmi->dev, "phy_cfg:obuftds_dis err\n");
+-					return;
+-				}
+-			}
++			//phy_cfg.hdmi.clkout1_obuftds = 1;
++			//phy_cfg.hdmi.clkout1_obuftds_en = false;
++			//for (i = 0; i < HDMI_MAX_LANES; i++) {
++			//	ret = phy_configure(hdmi->phy[i], &phy_cfg);
++			//	if (ret) {
++			//		dev_err(hdmi->dev, "phy_cfg:obuftds_dis err\n");
++			//		return;
++			//	}
++			//}
+ 		}
+ 
+ 		if (hdmi->connector.dev)
+@@ -2322,29 +2327,31 @@ static void xlnx_hdmi_piointr_handler(struct xlnx_hdmi *hdmi)
+ 				xlnx_hdmi_aux_enable(hdmi);
+ 				xlnx_hdmi_auxintr_enable(hdmi);
+ 
+-				phy_cfg.hdmi.clkout1_obuftds = 1;
+-				phy_cfg.hdmi.clkout1_obuftds_en = true;
+-				for (i = 0; i < HDMI_MAX_LANES; i++) {
+-					ret = phy_configure(hdmi->phy[i],
+-							    &phy_cfg);
+-					if (ret) {
+-						dev_err(hdmi->dev, "phy_cfg: 10bufds_en err\n");
+-						return;
+-					}
+-				}
+-
+-				phy_cfg.hdmi.get_samplerate = 1;
+-				for (i = 0; i < HDMI_MAX_LANES; i++) {
+-					ret = phy_configure(hdmi->phy[i],
+-							    &phy_cfg);
+-					if (ret) {
+-						dev_err(hdmi->dev, "phy_cfg: get_samplerate err\n");
+-						return;
+-					}
+-				}
++				//phy_cfg.hdmi.clkout1_obuftds = 1;
++				//phy_cfg.hdmi.clkout1_obuftds_en = true;
++				//for (i = 0; i < HDMI_MAX_LANES; i++) {
++				//	ret = phy_configure(hdmi->phy[i],
++				//			    &phy_cfg);
++				//	if (ret) {
++				//		dev_err(hdmi->dev, "phy_cfg: 10bufds_en err\n");
++				//		return;
++				//	}
++				//}
++
++				//phy_cfg.hdmi.get_samplerate = 1;
++				//for (i = 0; i < HDMI_MAX_LANES; i++) {
++				//	ret = phy_configure(hdmi->phy[i],
++				//			    &phy_cfg);
++				//	if (ret) {
++				//		dev_err(hdmi->dev, "phy_cfg: get_samplerate err\n");
++				//		return;
++				//	}
++				//}
+ 				/* Set the sample rate got from HMDI-PHY */
+-				xlnx_hdmi_set_samplerate(hdmi,
+-							 phy_cfg.hdmi.samplerate);
++
++
++				//TODO: what is the default here?
++				//xlnx_hdmi_set_samplerate(hdmi, phy_cfg.hdmi.samplerate);
+ 
+ 				/* release vid_in bridge resets */
+ 				xlnx_hdmi_ext_sysrst_deassert(hdmi);
+@@ -2655,9 +2662,9 @@ xlnx_hdmi_set_frl_tmds_mode(struct drm_connector *connector)
+ 				hdmi->config.max_frl_rate = 6;
+ 			break;
+ 		}
+-	} else {
+-		hdmi->stream.is_frl = 0;
+ 	}
++	//force tmds
++	hdmi->stream.is_frl = 0;
+ }
+ 
+ static int xlnx_hdmi_connector_get_modes(struct drm_connector *connector)
+@@ -2933,18 +2940,18 @@ xlnx_hdmi_encoder_atomic_mode_set(struct drm_encoder *encoder,
+ 		xlnx_hdmi_int_lrst_assert(hdmi);
+ 		xlnx_hdmi_int_vrst_assert(hdmi);
+ 
+-		phy_cfg.hdmi.tx_params = 1;
+-		phy_cfg.hdmi.ppc = config->ppc;
+-		phy_cfg.hdmi.bpc = config->bpc;
+-		phy_cfg.hdmi.fmt = hdmi->xvidc_colorfmt;
+-		phy_cfg.hdmi.tx_tmdsclk = hdmi->tmds_clk;
+-		for (i = 0; i < HDMI_MAX_LANES; i++) {
+-			ret = phy_configure(hdmi->phy[i], &phy_cfg);
+-			if (ret) {
+-				dev_err(hdmi->dev, "phy_config: set txparams error %d\n", ret);
+-				return;
+-			}
+-		}
++		//phy_cfg.hdmi.tx_params = 1;
++		//phy_cfg.hdmi.ppc = config->ppc;
++		//phy_cfg.hdmi.bpc = config->bpc;
++		//phy_cfg.hdmi.fmt = hdmi->xvidc_colorfmt;
++		//phy_cfg.hdmi.tx_tmdsclk = hdmi->tmds_clk;
++		//for (i = 0; i < HDMI_MAX_LANES; i++) {
++		//	ret = phy_configure(hdmi->phy[i], &phy_cfg);
++		//	if (ret) {
++		//		dev_err(hdmi->dev, "phy_config: set txparams error %d\n", ret);
++		//		return;
++		//	}
++		//}
+ 	} else {
+ 		lnk_clk = adjusted_mode->clock / config->ppc;
+ 		vid_clk = lnk_clk;
+@@ -2969,7 +2976,12 @@ xlnx_hdmi_encoder_atomic_mode_set(struct drm_encoder *encoder,
+ 
+ 	dev_dbg(hdmi->dev, "mode->clock = %u Hz\n", adjusted_mode->clock);
+ 
++	gpiod_set_value(hdmi->gpiod_clock, 0);
++
+ 	hdmi->wait_for_streamup = 0;
++
++	gpiod_set_value(hdmi->gpiod_clock, 1);
++
+ 	wait_event_timeout(hdmi->wait_event, hdmi->wait_for_streamup,
+ 			   msecs_to_jiffies(1000));
+ 	if (!hdmi->wait_for_streamup)
+@@ -3241,14 +3253,14 @@ static int xlnx_hdmi_initialize(struct xlnx_hdmi *hdmi)
+ 
+ 	xlnx_hdmi_reset(hdmi);
+ 
+-	phy_cfg.hdmi.config_hdmi20 = 1;
+-	for (i = 0; i < HDMI_MAX_LANES; i++) {
+-		ret = phy_configure(hdmi->phy[i], &phy_cfg);
+-		if (ret) {
+-			dev_err(hdmi->dev, "phy_cfg: hdmi20 err\n");
+-			return ret;
+-		}
+-	}
++	//phy_cfg.hdmi.config_hdmi20 = 1;
++	//for (i = 0; i < HDMI_MAX_LANES; i++) {
++	//	ret = phy_configure(hdmi->phy[i], &phy_cfg);
++	//	if (ret) {
++	//		dev_err(hdmi->dev, "phy_cfg: hdmi20 err\n");
++	//		return ret;
++	//	}
++	//}
+ 
+ 	/* Enable Interrupts */
+ 	xlnx_hdmi_piointr_ie_enable(hdmi);
+@@ -3558,6 +3570,10 @@ static int xlnx_hdmi_probe(struct platform_device *pdev)
+ 		}
+ 	}
+ 
++	hdmi->gpiod_clock = devm_gpiod_get(hdmi->dev, "clock", GPIOD_OUT_LOW);
++	if (IS_ERR(hdmi->gpiod_clock))
++		return dev_err_probe(hdmi->dev, PTR_ERR(hdmi->gpiod_clock), "Failed to get 'clock' gpio");
++
+ 	dev_dbg(hdmi->dev, "axi_cpu_aclk = %lu Hz\n",
+ 		clk_get_rate(hdmitx_clks[S_AXI_CPU_ACLK].clk));
+ 	dev_dbg(hdmi->dev, "link clk = %lu Hz\n",

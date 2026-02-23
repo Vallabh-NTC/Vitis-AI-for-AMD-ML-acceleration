@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- ##################################################################### -->
+<!-- ##TE File Version:1.0-->
+<!-- ##TE Last Modification:2023.07.19 -->
+<!-- ##################################################################### -->
+<ip_presets schema="1.0">
+
+  <ip_preset preset_proc_name="rxcsi_preset_cam_1">
+    <ip vendor="xilinx.com" library="ip" name="mipi_csi2_rx_subsystem" ip_interface="mipi_phy_if">
+      <user_parameters>
+        <user_parameter name="CONFIG.C_CSI_EN_ACTIVELANES" value="true" />
+        <user_parameter name="CONFIG.C_CSI_FILTER_USERDATATYPE" value="true" />
+        <user_parameter name="CONFIG.C_DPHY_LANES" value="2"/>
+        <user_parameter name="CONFIG.C_EN_CSI_V2_0" value="true" />
+        <user_parameter name="CONFIG.CMN_INC_IIC" value="false" />
+        <user_parameter name="CONFIG.CMN_INC_VFB" value="true" />
+        <user_parameter name="CONFIG.CMN_NUM_LANES" value="2" />
+        <user_parameter name="CONFIG.CMN_NUM_PIXELS" value="2" />
+        <user_parameter name="CONFIG.CMN_PXL_FORMAT" value="RAW10" />
+        <user_parameter name="CONFIG.CSI_BUF_DEPTH2" value="4096" />
+        <user_parameter name="CONFIG.DPY_EN_REG_IF" value="false" />
+        <user_parameter name="CONFIG.DPY_LINE_RATE" value="1400" />
+        <user_parameter name="CONFIG.SupportLevel" value="1" />
+      </user_parameters>
+    </ip>
+  </ip_preset>
+
+  <ip_preset preset_proc_name="ddr4_ch0_preset">
+    <ip vendor="xilinx.com" library="ip" name="axi_noc" version="*" ip_interface="CH0_DDR4_0">
+      <user_parameters>
+        <user_parameter name="CONFIG.CONTROLLERTYPE" value="DDR4_SDRAM" />
+        <user_parameter name="CONFIG.MC_NO_CHANNELS" value="Single" />
+        <user_parameter name="CONFIG.MC_SYSTEM_CLOCK" value="Differential" />
+        <user_parameter name="CONFIG.MC_MEMORY_SPEEDGRADE" value="DDR4-3200AA(22-22-22)" />
+        <user_parameter name="CONFIG.MC_COMPONENT_WIDTH" value="x16" />
+        <user_parameter name="CONFIG.MC_DATAWIDTH" value="64" />
+        <user_parameter name="CONFIG.MC_INPUTCLK0_PERIOD" value="5000" />
+        <user_parameter name="CONFIG.MC_COMPONENT_DENSITY" value="16Gb" />
+        <user_parameter name="CONFIG.MC_ROWADDRESSWIDTH" value="17" />
+        <user_parameter name="CONFIG.MC0_FLIPPED_PINOUT" value="false" />
+      </user_parameters>
+    </ip>
+  </ip_preset>
+
+  <ip_preset preset_proc_name="sysclk0_preset">
+    <ip vendor="xilinx.com" library="ip" name="clk_wiz" ip_interface="CLK_IN1_D">
+      <user_parameters>
+        <user_parameter name="CONFIG.PRIM_IN_FREQ" value="200" />
+        <user_parameter name="CONFIG.PRIM_SOURCE" value="Differential_clock_capable_pin" />
+      </user_parameters>
+    </ip>
+  </ip_preset>
+
+  <ip_preset preset_proc_name="ps_pmc_fixed_io_preset">
+    <ip vendor="xilinx.com" library="ip" name="versal_cips" version="*" ip_interface="FIXED_IO">
+      <user_parameters>
+         <user_hier_parameter name="CONFIG.PS_PMC_CONFIG">
+
+          <user_hier_parameter name="PMC_QSPI_FBCLK">
+            <user_parameter name="ENABLE" value="0" />
+            <user_hier_parameter name="IO">
+              <user_parameter name="PMC_MIO" value="6" />
+            </user_hier_parameter>
+          </user_hier_parameter>
+
+          <user_parameter name="PMC_QSPI_PERIPHERAL_DATA_MODE" value="x4" />
+          <user_parameter name="PMC_QSPI_PERIPHERAL_ENABLE" value="1" />
+          <user_hier_parameter name="PMC_QSPI_PERIPHERAL_MODE">
+            <user_parameter name="Dual" value="Parallel"/>
+          </user_hier_parameter>
+          
+          <user_hier_parameter name="PMC_OSPI_PERIPHERAL">
+             <user_parameter name="ENABLE" value="0" />
+             <user_parameter name="MODE" value="Single" />
+             <user_hier_parameter name="IO">
+               <user_parameter name="PMC_MIO" value="0 .. 11" />
+            </user_hier_parameter>
+          </user_hier_parameter>
+
+
+          <user_hier_parameter name="PS_USB3_PERIPHERAL">
+            <user_parameter name="ENABLE" value="1" />
+            <user_hier_parameter name="IO">
+              <user_parameter name="PMC_MIO" value="13 .. 25" />
+            </user_hier_parameter>
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PMC_SD1_PERIPHERAL">
+            <user_parameter name="ENABLE" value="1" />
+            <user_hier_parameter name="IO">
+              <user_parameter name="PMC_MIO" value="26 .. 36" />
+            </user_hier_parameter>
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PMC_I2CPMC_PERIPHERAL">
+            <user_parameter name="ENABLE" value="1" />
+            <user_hier_parameter name="IO">
+              <user_parameter name="PMC_MIO" value="34 .. 35" />
+            </user_hier_parameter>
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PMC_SD1">
+            <user_parameter name="CD_ENABLE" value="1" />
+            <user_hier_parameter name="CD_IO">
+              <user_parameter name="PMC_MIO" value="28" />
+            </user_hier_parameter>
+            <user_parameter name="POW_ENABLE" value="0" />
+            <user_parameter name="RESET_ENABLE" value="0" />
+            <user_parameter name="WP_ENABLE" value="0" />
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PMC_SD1_SLOT_TYPE">
+            <user_parameter name="SD" value="2.0"/>
+          </user_hier_parameter>
+          <user_parameter name="PMC_SD1_DATA_TRANSFER_MODE" value="4Bit" />
+
+          <user_hier_parameter name="PMC_SD0">
+            <user_parameter name="CD_ENABLE" value="0" />
+            <user_parameter name="POW_ENABLE" value="0" />
+            <user_parameter name="RESET_ENABLE" value="1" />
+            <user_hier_parameter name="RESET_IO">
+              <user_parameter name="PMC_MIO" value="49" />
+            </user_hier_parameter>
+            <user_parameter name="WP_ENABLE" value="0" />
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PMC_SD0_PERIPHERAL">
+            <user_parameter name="ENABLE" value="1" />
+            <user_hier_parameter name="IO">
+              <user_parameter name="PMC_MIO" value="37 .. 49" />
+            </user_hier_parameter>
+          </user_hier_parameter>
+          <user_parameter name="PMC_SD0_SLOT_TYPE" value="eMMC" />
+          <user_parameter name="PMC_SD0_DATA_TRANSFER_MODE" value="8Bit" />
+
+
+          <user_hier_parameter name="PS_UART1_PERIPHERAL">
+            <user_parameter name="ENABLE" value="1" />
+            <user_hier_parameter name="IO">
+              <user_parameter name="PS_MIO" value="12 .. 13" />
+            </user_hier_parameter>
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PMC_MIO27">
+            <user_parameter name="USAGE" value="GPIO" />
+            <user_parameter name="DIRECTION" value="in" />
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PMC_MIO37">
+            <user_parameter name="USAGE" value="GPIO" />
+            <user_parameter name="DIRECTION" value="in" />
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PMC_MIO51">
+            <user_parameter name="USAGE" value="GPIO" />
+            <user_parameter name="DIRECTION" value="out" />
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PS_I2C1_PERIPHERAL">
+            <user_parameter name="ENABLE" value="1" />
+            <user_hier_parameter name="IO">
+              <user_parameter name="PS_MIO" value="16 .. 17" />
+            </user_hier_parameter>
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PS_I2CSYSMON_PERIPHERAL">
+            <user_parameter name="ENABLE" value="1" />
+            <user_hier_parameter name="IO">
+              <user_parameter name="PS_MIO" value="18 .. 19" />
+            </user_hier_parameter>
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PS_ENET0_MDIO">
+            <user_parameter name="ENABLE" value="1" />
+            <user_hier_parameter name="IO">
+              <user_parameter name="PS_MIO" value="24 .. 25" />
+            </user_hier_parameter>
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PS_ENET0_PERIPHERAL">
+            <user_parameter name="ENABLE" value="1" />
+            <user_hier_parameter name="IO">
+              <user_parameter name="PS_MIO" value="0 .. 11" />
+            </user_hier_parameter>
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PS_MIO22">
+            <user_parameter name="USAGE" value="GPIO" />
+            <user_parameter name="DIRECTION" value="in" />
+          </user_hier_parameter>
+
+          <user_hier_parameter name="PS_MIO23">
+            <user_parameter name="USAGE" value="GPIO" />
+            <user_parameter name="DIRECTION" value="out" />
+          </user_hier_parameter>
+
+          <user_parameter name="PMC_BANK_0_IO_STANDARD" value="LVCMOS1.8" />
+          <user_parameter name="PMC_BANK_1_IO_STANDARD" value="LVCMOS1.8" />
+          <user_parameter name="PS_BANK_2_IO_STANDARD"  value="LVCMOS1.8" />
+          <user_parameter name="PS_BANK_3_IO_STANDARD"  value="LVCMOS3.3" />
+
+          <user_parameter name="PS_GEN_IPI0_ENABLE" value="1" />
+          <user_parameter name="PS_GEN_IPI1_ENABLE" value="1" />
+          <user_parameter name="PS_GEN_IPI2_ENABLE" value="1" />
+          <user_parameter name="PS_GEN_IPI3_ENABLE" value="1" />
+          <user_parameter name="PS_GEN_IPI4_ENABLE" value="1" />
+          <user_parameter name="PS_GEN_IPI5_ENABLE" value="1" />
+          <user_parameter name="PS_GEN_IPI6_ENABLE" value="1" />
+
+          <!-- Clock Settings -->
+          <user_parameter name="PMC_REF_CLK_FREQMHZ" value="33.333333" />
+          <user_parameter name="PMC_CRP_HSM0_REF_CTRL_FREQMHZ" value="33.333333" />
+          <user_parameter name="PMC_CRP_HSM1_REF_CTRL_FREQMHZ" value="133.333333" />
+
+          <!-- Sysmon Settings -->
+          <user_parameter name="SMON_INTERFACE_TO_USE" value="I2C" />
+
+          <user_hier_parameter name="SMON_VAUX_CH0">
+            <user_parameter name="ENABLE" value="1" />
+            <user_parameter name="IO_P" value="LPD_MIO20_502" />
+            <user_parameter name="IO_N" value="LPD_MIO21_502" />
+          </user_hier_parameter>
+
+          <user_hier_parameter name="SMON_VAUX_CH1">
+            <user_parameter name="ENABLE" value="1" />
+            <user_parameter name="IO_P" value="LPD_MIO14_502" />
+            <user_parameter name="IO_N" value="LPD_MIO15_502" />
+          </user_hier_parameter>
+          
+        </user_hier_parameter>
+      </user_parameters>
+    </ip>
+  </ip_preset>
+</ip_presets>

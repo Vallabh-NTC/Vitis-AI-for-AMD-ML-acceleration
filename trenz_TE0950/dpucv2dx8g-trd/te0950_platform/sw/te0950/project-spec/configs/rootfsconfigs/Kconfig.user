@@ -1,0 +1,154 @@
+menu "user packages " 
+config libgpiod-tools  
+	 bool "libgpiod-tools"
+	 help
+	
+config avs-gst-resnet50  
+	 bool "avs-gst-resnet50"
+	 help
+	
+config cmake  
+	 bool "cmake"
+	 help
+	
+config dnf  
+	 bool "dnf"
+	 help
+	
+config e2fsprogs-resize2fs  
+	 bool "e2fsprogs-resize2fs"
+	 help
+	
+config imagefeature-debug-tweaks  
+	 bool "imagefeature-debug-tweaks"
+	 help
+	
+config imagefeature-package-management  
+	 bool "imagefeature-package-management"
+	 help
+	
+config imagefeature-ssh-server-dropbear  
+	 bool "imagefeature-ssh-server-dropbear"
+	 help
+	
+config imagefeature-ssh-server-openssh  
+	 bool "imagefeature-ssh-server-openssh"
+	 help
+	
+config mesa-megadriver  
+	 bool "mesa-megadriver"
+	 help
+	
+config mipi-example  
+	 bool "mipi-example"
+	 help
+	
+config opencl-clhpp-dev  
+	 bool "opencl-clhpp-dev"
+	 help
+	
+config opencl-headers-dev  
+	 bool "opencl-headers-dev"
+	 help
+	
+config openssh  
+	 bool "openssh"
+	 help
+	
+config openssh-scp  
+	 bool "openssh-scp"
+	 help
+	
+config openssh-sftp-server  
+	 bool "openssh-sftp-server"
+	 help
+	
+config openssh-sshd  
+	 bool "openssh-sshd"
+	 help
+	
+config packagegroup-base-trd  
+	 bool "packagegroup-base-trd"
+	 help
+	
+config packagegroup-core-ssh-dropbear  
+	 bool "packagegroup-core-ssh-dropbear"
+	 help
+	
+config packagegroup-petalinux-matchbox  
+	 bool "packagegroup-petalinux-matchbox"
+	 help
+	
+config packagegroup-petalinux-opencv  
+	 bool "packagegroup-petalinux-opencv"
+	 help
+	
+config packagegroup-petalinux-opencv-dev  
+	 bool "packagegroup-petalinux-opencv-dev"
+	 help
+	
+config packagegroup-petalinux-self-hosted  
+	 bool "packagegroup-petalinux-self-hosted"
+	 help
+	
+config packagegroup-petalinux-v4lutils  
+	 bool "packagegroup-petalinux-v4lutils"
+	 help
+	
+config packagegroup-petalinux-vitis-acceleration  
+	 bool "packagegroup-petalinux-vitis-acceleration"
+	 help
+	
+config packagegroup-petalinux-vitis-acceleration-dev  
+	 bool "packagegroup-petalinux-vitis-acceleration-dev"
+	 help
+	
+config packagegroup-petalinux-vitis-acceleration-essential  
+	 bool "packagegroup-petalinux-vitis-acceleration-essential"
+	 help
+	
+config packagegroup-petalinux-vitis-acceleration-essential-dbg  
+	 bool "packagegroup-petalinux-vitis-acceleration-essential-dbg"
+	 help
+	
+config packagegroup-petalinux-vitis-acceleration-essential-dev  
+	 bool "packagegroup-petalinux-vitis-acceleration-essential-dev"
+	 help
+	
+config packagegroup-petalinux-vitisai  
+	 bool "packagegroup-petalinux-vitisai"
+	 help
+	
+config packagegroup-petalinux-vitisai-dev  
+	 bool "packagegroup-petalinux-vitisai-dev"
+	 help
+	
+config packagegroup-petalinux-x11  
+	 bool "packagegroup-petalinux-x11"
+	 help
+	
+config parted  
+	 bool "parted"
+	 help
+	
+config resize-part  
+	 bool "resize-part"
+	 help
+	
+config startup  
+	 bool "startup"
+	 help
+	
+config xrt  
+	 bool "xrt"
+	 help
+	
+config xrt-dev  
+	 bool "xrt-dev"
+	 help
+	
+config zocl  
+	 bool "zocl"
+	 help
+	
+endmenu

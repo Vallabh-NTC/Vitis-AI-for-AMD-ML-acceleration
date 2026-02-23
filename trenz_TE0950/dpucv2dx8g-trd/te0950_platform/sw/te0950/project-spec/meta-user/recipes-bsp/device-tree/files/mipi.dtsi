@@ -1,0 +1,35 @@
+
+/*------------------ MIPI CSI2 --------------------*/
+&mipi_csi2_axi_gpio_2 {
+	gpio-line-names = "CSI_GPIO0", "CSI_GPIO1";
+};
+
+
+&mipi_csi2_mipi_csi2_rx_subsystem_0 {
+	status = "disabled";
+	compatible = "xlnx,mipi-csi2-rx-subsystem-5.0";
+};
+
+&mipi_csi2_v_frmbuf_wr_0 {
+	status = "disabled";
+};
+
+&mipi_csi2_v_proc_ss_csc {
+	status = "disabled";
+	compatible = "xlnx,v-vpss-csc";
+};
+
+&mipi_csi2_v_proc_ss_scaler {
+	status = "disabled";
+	compatible = "xlnx,v-vpss-scaler-2.2";
+};
+
+&mipi_csi_inmipi_csi2_mipi_csi2_rx_subsystem_0 {
+	clock-lanes = <0>;
+	data-lanes = <1 2>;
+};
+
+&mipi_csi2_v_demosaic_0 {
+	status = "disabled";
+	reset-gpios = <&mipi_csi2_axi_gpio_3 3 GPIO_ACTIVE_LOW>;
+};

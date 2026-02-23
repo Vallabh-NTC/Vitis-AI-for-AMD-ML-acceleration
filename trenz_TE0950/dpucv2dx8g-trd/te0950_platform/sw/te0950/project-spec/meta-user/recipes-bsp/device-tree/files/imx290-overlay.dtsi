@@ -1,0 +1,34 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+
+/include/ "mipi_csi2.dtsi"
+
+
+
+&amba {
+	camera_clk: sensor_clk {
+		#clock-cells = <0x0>;
+		compatible = "fixed-clock";
+		clock-frequency = <37125000>;
+	};
+};
+
+&mipi_csi2_axi_iic_0 {
+	imx290: camera-sensor@1a {
+		compatible = "sony,imx290";
+		reg = <0x1a>;
+		clocks = <&camera_clk>;
+		clock-names = "xclk";
+		clock-frequency = <37125000>;
+		port {
+			camera_out: endpoint {
+				data-lanes = <1 2>;
+				link-frequencies = /bits/ 64 <297000000 445500000>;
+				remote-endpoint = <&mipi_csi_inmipi_csi2_mipi_csi2_rx_subsystem_0>;
+			};
+		};
+	}; 
+};
+

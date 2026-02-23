@@ -1,0 +1,29 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+
+/include/ "mipi_csi2.dtsi"
+
+&amba {
+	camera_clk: sensor_clk {
+		#clock-cells = <0x0>;
+		compatible = "fixed-clock";
+		clock-frequency = <25000000>;
+	};
+};
+
+&mipi_csi2_axi_iic_0 {
+	ov5647: camera@36 {
+		compatible = "ovti,ov5647";
+		reg = <0x36>;
+		pwdn-gpios = <&axi_gpio_2 0 GPIO_ACTIVE_LOW>; //actually this is enable of the card not pwdn, so we invert polarity
+		
+		clocks = <&camera_clk>;
+		port {
+			camera_out: endpoint {
+				remote-endpoint = <&mipi_csi_inmipi_csi2_mipi_csi2_rx_subsystem_0>;
+			};
+		};
+	};
+};
