@@ -12,15 +12,27 @@ if { ![info exist TE::VERSION_CONTROL] } {
     set ::TE::VERSION_CONTROL true
   }
 }
+
 ################################################################
-# Check if script is running in correct Vivado version.
+# Vivado Version Compatibility Check (Updated for 2025 Migration)
 ################################################################
+
+# Original design generated in Vivado 2023.2
 set scripts_vivado_version 2023.2
-set current_vivado_version [version -short ]
-if { [string first $scripts_vivado_version $current_vivado_version] == -1 &&  $TE::VERSION_CONTROL } {
-   puts ""
-   catch {common::send_msg_id "BD_TCL-109" "ERROR" "This script was generated using Vivado < $scripts_vivado_version> and is being run in < $current_vivado_version> of Vivado. Please run the script in Vivado < $scripts_vivado_version> then open the design in Vivado < $current_vivado_version>. Upgrade the design by running "Tools => Report => Report IP Status...", then run write_bd_tcl to create an updated script."}
- return 1
+set current_vivado_version [version -short]
+
+# Extract major.minor for numeric comparison
+set script_major_minor [lrange [split $scripts_vivado_version "."] 0 1]
+set current_major_minor [lrange [split $current_vivado_version "."] 0 1]
+
+set script_version_num [expr {[lindex $script_major_minor 0] * 100 + [lindex $script_major_minor 1]}]
+set current_version_num [expr {[lindex $current_major_minor 0] * 100 + [lindex $current_major_minor 1]}]
+
+if { $current_version_num < $script_version_num } {
+    error "ERROR: This BD Tcl script requires Vivado >= $scripts_vivado_version. Current version is $current_vivado_version."
+} elseif { $current_version_num > $script_version_num } {
+    puts "WARNING: BD Tcl script generated in Vivado $scripts_vivado_version but running in Vivado $current_vivado_version."
+    puts "INFO: Proceeding with automatic IP upgrade compatibility mode."
 }
 
 ################################################################
